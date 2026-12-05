@@ -286,6 +286,7 @@ SPECIAL_CASES_TO_ALLOW = {
     "LayoutXLMConfig": True,
     "CLIPSegConfig": True,
     "DeformableDetrConfig": True,
+    "Dinov3DetrConfig": True,
     "DinatConfig": True,
     "DonutSwinConfig": True,
     "FastSpeech2ConformerConfig": True,

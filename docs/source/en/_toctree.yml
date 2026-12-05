@@ -1065,6 +1065,8 @@
         title: DINOv2 with Registers
       - local: model_doc/dinov3
         title: DINOv3
+      - local: model_doc/dinov3_detr
+        title: DINOv3 DETR
       - local: model_doc/dpt
         title: DPT
       - local: model_doc/efficientloftr
