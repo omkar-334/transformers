@@ -1,0 +1,147 @@
+torch 2.15.0+cu132 | NVIDIA A10G | cc (8, 6)
+######## parity_base
+$ python /root/ref/scripts/gpu_shim.py /root/ref/scripts/parity_base.py  (exit 0)
+[shim] device=NVIDIA A10G
+eager  image  final max|diff|=2.75e-04  per-layer max|diff|=7.21e-02
+eager  text   final max|diff|=9.00e-04  per-layer max|diff|=4.79e-03
+eager  joint  final max|diff|=2.54e-03  per-layer max|diff|=8.13e-02
+sdpa   image  final max|diff|=3.40e-04  per-layer max|diff|=8.83e-02
+sdpa   text   final max|diff|=8.09e-04  per-layer max|diff|=4.76e-03
+sdpa   joint  final max|diff|=3.20e-03  per-layer max|diff|=1.01e-01
+[shim] top-level GPU module calls: 6; params on cuda check done
+
+--- stderr ---
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+######## parity_fp64
+$ python /root/ref/scripts/gpu_shim.py /root/ref/scripts/parity_fp64.py  (exit 0)
+[shim] device=NVIDIA A10G
+fp64 eager image  max|diff| = 0.00e+00
+fp64 eager text   max|diff| = 0.00e+00
+fp64 eager joint  max|diff| = 5.29e-13
+fp64 sdpa  image  max|diff| = 8.07e-05
+fp64 sdpa  text   max|diff| = 2.05e-05
+fp64 sdpa  joint  max|diff| = 1.25e-04
+[shim] top-level GPU module calls: 12; params on cuda check done
+
+--- stderr ---
+/usr/local/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+
+######## parity_cls
+$ python /root/ref/scripts/gpu_shim.py /root/ref/scripts/parity_cls.py  (exit 0)
+[shim] device=NVIDIA A10G
+HF vs original max|diff|: 4.5299530029296875e-06
+HF vs timm     max|diff|: 3.814697265625e-06
+original vs timm max|diff|: 3.5762786865234375e-06
+HF [285, 281, 761] [0.427, 0.2195, 0.1426]
+orig [285, 281, 761] [0.427, 0.2195, 0.1426]
+timm [285, 281, 761] [0.427, 0.2195, 0.1426]
+[shim] top-level GPU module calls: 7; params on cuda check done
+
+--- stderr ---
+/usr/local/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+######## parity_heads
+$ python /root/ref/scripts/gpu_shim.py /root/ref/scripts/parity_heads.py  (exit 0)
+[shim] device=NVIDIA A10G
+VQA 480
+  original load: <All keys matched successfully>
+  logits: max|diff| = 1.14e-05   (ref absmax 24.84)
+  top3 answers HF: [931, 289, 625] orig: [931, 289, 625]
+NLVR2 224
+  original load: <All keys matched successfully>
+  logits: max|diff| = 1.67e-06   (ref absmax 6.36)
+  probs HF: [[0.9999970197677612, 3.0295507258415455e-06], [0.9994378685951233, 0.00056206074077636]] orig: [[0.9999970197677612, 3.0295477699837647e-06], [0.9994378685951233, 0.000562062079552561]]
+Retrieval 384
+  original load: <All keys matched successfully>
+  image_embeds: max|diff| = 1.14e-07   (ref absmax 0.13)
+  text_embeds: max|diff| = 4.47e-08   (ref absmax 0.28)
+  logits_per_image: max|diff| = 7.63e-06   (ref absmax 63.82)
+  best caption per image HF: [0, 0] orig: [0, 0]
+  contrastive loss HF 8.717437 vs original 8.717437
+Captioning 480
+  original load: <All keys matched successfully>
+  logits (valid text positions) max|diff| = 3.05e-05  (ref absmax 36.4)
+  argmax equal: True
+[shim] top-level GPU module calls: 25; params on cuda check done
+
+--- stderr ---
+/usr/local/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+
+######## parity_large_random
+$ python /root/ref/scripts/gpu_shim.py /root/ref/scripts/parity_large_random.py  (exit 0)
+[shim] device=NVIDIA A10G
+<All keys matched successfully>
+large eager image      max|diff| = 0.00e+00  (|ref| max 4.6)
+large eager image+mask max|diff| = 0.00e+00  (|ref| max 5.5)
+large eager joint+pad  max|diff| = 6.20e-06  (|ref| max 4.6)
+large sdpa  image      max|diff| = 5.36e-06  (|ref| max 4.6)
+large sdpa  image+mask max|diff| = 5.25e-06  (|ref| max 5.5)
+large sdpa  joint+pad  max|diff| = 6.88e-06  (|ref| max 4.6)
+[shim] top-level GPU module calls: 12; params on cuda check done
+
+--- stderr ---
+/usr/local/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+
+######## parity_large_real
+$ python /root/ref/scripts/gpu_shim.py /root/ref/scripts/parity_large_real.py  (exit 0)
+[shim] device=NVIDIA A10G
+orig load: <All keys matched successfully>
+params (M): 672.698368
+LARGE real weights image     max|diff| = 8.12e-05  (|ref| max 15.7, mean 0.86)
+LARGE real weights text      max|diff| = 4.27e-04  (|ref| max 187.3, mean 2.52)
+LARGE real weights joint+pad max|diff| = 5.79e-04  (|ref| max 240.8, mean 0.91)
+[shim] top-level GPU module calls: 6; params on cuda check done
+
+--- stderr ---
+/usr/local/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+
+######## caption_generate
+$ python /root/ref/scripts/gpu_shim.py /root/ref/scripts/caption_generate.py  (exit 0)
+[shim] device=NVIDIA A10G
+original greedy: Two cats laying on a couch with a remote control.
+HF generate    : Two cats laying on a couch with a remote control.
+token ids identical: True 13
+[shim] top-level GPU module calls: 26; params on cuda check done
+
+--- stderr ---
+/usr/local/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+
+######## imagenet_eval
+$ python /root/ref/scripts/gpu_shim.py /root/ref/scripts/imagenet_eval.py  (exit 0)
+[shim] device=NVIDIA A10G
+50 imgs  HF top1 0.8600  timm top1 0.8600  HF==timm 1.0000  (9s)
+100 imgs  HF top1 0.8700  timm top1 0.8700  HF==timm 1.0000  (17s)
+150 imgs  HF top1 0.8800  timm top1 0.8800  HF==timm 1.0000  (23s)
+200 imgs  HF top1 0.8700  timm top1 0.8700  HF==timm 1.0000  (24s)
+250 imgs  HF top1 0.8720  timm top1 0.8720  HF==timm 1.0000  (30s)
+300 imgs  HF top1 0.8700  timm top1 0.8700  HF==timm 1.0000  (36s)
+350 imgs  HF top1 0.8771  timm top1 0.8771  HF==timm 1.0000  (36s)
+400 imgs  HF top1 0.8725  timm top1 0.8725  HF==timm 1.0000  (42s)
+450 imgs  HF top1 0.8667  timm top1 0.8667  HF==timm 1.0000  (46s)
+500 imgs  HF top1 0.8620  timm top1 0.8620  HF==timm 1.0000  (47s)
+550 imgs  HF top1 0.8545  timm top1 0.8545  HF==timm 1.0000  (51s)
+600 imgs  HF top1 0.8600  timm top1 0.8600  HF==timm 1.0000  (56s)
+650 imgs  HF top1 0.8569  timm top1 0.8569  HF==timm 1.0000  (62s)
+700 imgs  HF top1 0.8543  timm top1 0.8543  HF==timm 1.0000  (62s)
+750 imgs  HF top1 0.8520  timm top1 0.8520  HF==timm 1.0000  (68s)
+800 imgs  HF top1 0.8500  timm top1 0.8500  HF==timm 1.0000  (73s)
+850 imgs  HF top1 0.8471  timm top1 0.8471  HF==timm 1.0000  (73s)
+900 imgs  HF top1 0.8467  timm top1 0.8467  HF==timm 1.0000  (79s)
+950 imgs  HF top1 0.8453  timm top1 0.8453  HF==timm 1.0000  (85s)
+1000 imgs  HF top1 0.8440  timm top1 0.8440  HF==timm 1.0000  (86s)
+FINAL 1000 imgs  HF top1 0.8440  timm top1 0.8440  HF==timm pred agreement 1.0000  (published base top-1: 0.854)
+[shim] top-level GPU module calls: 3040; params on cuda check done
+
+--- stderr ---
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Repo card metadata block was not found. Setting CardData to empty.

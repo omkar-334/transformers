@@ -1,0 +1,25 @@
+Repo card metadata block was not found. Setting CardData to empty.
+
+Loading weights:   0%|          | 0/490 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 490/490 [00:00<00:00, 9190.51it/s]
+50 imgs  HF top1 0.8600  timm top1 0.8600  HF==timm 1.0000  (18s)
+100 imgs  HF top1 0.8700  timm top1 0.8700  HF==timm 1.0000  (36s)
+150 imgs  HF top1 0.8800  timm top1 0.8800  HF==timm 1.0000  (57s)
+200 imgs  HF top1 0.8700  timm top1 0.8700  HF==timm 1.0000  (64s)
+250 imgs  HF top1 0.8720  timm top1 0.8720  HF==timm 1.0000  (82s)
+300 imgs  HF top1 0.8700  timm top1 0.8700  HF==timm 1.0000  (101s)
+350 imgs  HF top1 0.8771  timm top1 0.8771  HF==timm 1.0000  (107s)
+400 imgs  HF top1 0.8725  timm top1 0.8725  HF==timm 1.0000  (124s)
+450 imgs  HF top1 0.8667  timm top1 0.8667  HF==timm 1.0000  (142s)
+500 imgs  HF top1 0.8620  timm top1 0.8620  HF==timm 1.0000  (148s)
+550 imgs  HF top1 0.8545  timm top1 0.8545  HF==timm 1.0000  (164s)
+600 imgs  HF top1 0.8600  timm top1 0.8600  HF==timm 1.0000  (181s)
+650 imgs  HF top1 0.8569  timm top1 0.8569  HF==timm 1.0000  (198s)
+700 imgs  HF top1 0.8543  timm top1 0.8543  HF==timm 1.0000  (203s)
+750 imgs  HF top1 0.8520  timm top1 0.8520  HF==timm 1.0000  (221s)
+800 imgs  HF top1 0.8500  timm top1 0.8500  HF==timm 1.0000  (239s)
+850 imgs  HF top1 0.8471  timm top1 0.8471  HF==timm 1.0000  (245s)
+900 imgs  HF top1 0.8467  timm top1 0.8467  HF==timm 1.0000  (262s)
+950 imgs  HF top1 0.8453  timm top1 0.8453  HF==timm 1.0000  (281s)
+1000 imgs  HF top1 0.8440  timm top1 0.8440  HF==timm 1.0000  (287s)
+FINAL 1000 imgs  HF top1 0.8440  timm top1 0.8440  HF==timm pred agreement 1.0000  (published base top-1: 0.854)

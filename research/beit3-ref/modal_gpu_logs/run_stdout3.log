@@ -1,0 +1,186 @@
+✓ Initialized. View run at
+[private URL removed]
+✓ Created objects.
+├── ✓ Uploaded ./research/beit3-ref/scripts/modal_gpu_full.py
+├── ✓ Uploaded ./research/beit3-ref/fixtures
+├── ✓ Uploaded ./research/beit3-ref/tok
+├── ✓ Uploaded ./setup.py
+├── ✓ Uploaded ./pyproject.toml
+├── ✓ Uploaded ./conftest.py
+├── ✓ Uploaded ./research/beit3-ref/modal_scripts
+├── ✓ Uploaded ./research/beit3-ref/weights
+├── ✓ Uploaded ./research/beit3-ref/converted
+├── ✓ Uploaded ./research/beit3-ref/unilm
+├── ✓ Uploaded ./utils
+├── ✓ Uploaded ./tests
+├── ✓ Uploaded ./src/transformers
+├── ✓ Created Function parity.
+└── ✓ Created Function pytests.
+######## flash per-class
+$ python -c
+import torch, sys
+sys.path.insert(0, '/root/repo')
+from torch.nn.attention import sdpa_kernel
+from tests.models.beit3 import test_modeling_beit3 as T
+t = T.Beit3ModelTest('test_model'); t.setUp()
+for cls in t.all_model_classes:
+    cfg, inp = t.model_tester.prepare_config_and_inputs_for_common()
+    m = cls(cfg).to('cuda', torch.float16).eval(); m.config._attn_implementation = 'sdpa'
+    inp = {k: (v.to('cuda', torch.float16) if v.is_floating_point() else v.to('cuda')) for k, v in inp.items() if k != 'attention_mask'}
+    try:
+        with sdpa_kernel(torch.nn.attention.SDPBackend.FLASH_ATTENTION), torch.no_grad(): m(**inp)
+        print('FLASH OK  ', cls.__name__)
+    except Exception as e: print('FLASH FAIL', cls.__name__, str(e)[:80])
+  (exit 0)
+FLASH OK   Beit3Model
+FLASH OK   Beit3ForImageClassification
+FLASH OK   Beit3ForVisualQuestionAnswering
+FLASH FAIL Beit3ForCaptioning No available kernel. Aborting execution.
+
+--- stderr ---
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/root/repo/src/transformers/integrations/sdpa_attention.py:182: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:1387.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/root/repo/src/transformers/integrations/sdpa_attention.py:182: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:618.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/root/repo/src/transformers/integrations/sdpa_attention.py:182: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:1389.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/root/repo/src/transformers/integrations/sdpa_attention.py:182: UserWarning: Flash Attention does not support non-null attn_mask. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:279.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/root/repo/src/transformers/integrations/sdpa_attention.py:182: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:1391.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/root/repo/src/transformers/integrations/sdpa_attention.py:182: UserWarning: cuDNN attention has been runtime disabled. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:1065.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+
+
+######## pytest [default]
+ grouped_mm
+SKIPPED [1] tests/test_modeling_common.py:994: Beit3ForVisualReasoning class has no _keep_in_fp32_modules or _keep_in_fp32_modules_strict attribute defined
+SKIPPED [1] tests/test_modeling_common.py:958: Beit3ForVisualReasoning has no _keep_in_fp32_modules nor _keep_in_fp32_modules_strict attribute defined
+SKIPPED [2] tests/test_modeling_common.py:6544: This model has no `base_model_class` defined in tester.
+SKIPPED [6] tests/test_modeling_common.py:6458: This model has no `base_model_class` defined in tester.
+SKIPPED [2] tests/test_modeling_common.py:6799: This model has no `base_model_class` defined in tester.
+SKIPPED [1] tests/test_modeling_common.py:5169: No conversion found for <class 'transformers.models.beit3.modeling_beit3.Beit3ForVisualReasoning'>
+SKIPPED [1] tests/test_modeling_common.py:4025: Beit3ForVisualReasoning does not support SDPA
+SKIPPED [2] tests/test_modeling_common.py:4107: test is slow
+SKIPPED [2] tests/test_modeling_common.py:6738: This model has no `base_model_class` defined in tester.
+SKIPPED [1] tests/test_modeling_common.py:5293: No conversion found for <class 'transformers.models.beit3.modeling_beit3.Beit3ForImageTextRetrieval'>
+SKIPPED [3] tests/test_modeling_common.py:4103: Beit3ForImageTextRetrieval does not support grouped_mm
+SKIPPED [1] tests/test_modeling_common.py:994: Beit3ForImageTextRetrieval class has no _keep_in_fp32_modules or _keep_in_fp32_modules_strict attribute defined
+SKIPPED [1] tests/test_modeling_common.py:958: Beit3ForImageTextRetrieval has no _keep_in_fp32_modules nor _keep_in_fp32_modules_strict attribute defined
+SKIPPED [1] tests/test_modeling_common.py:5169: No conversion found for <class 'transformers.models.beit3.modeling_beit3.Beit3ForImageTextRetrieval'>
+SKIPPED [1] tests/test_modeling_common.py:4025: Beit3ForImageTextRetrieval does not support SDPA
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:449: The layers run twice per forward (image and text), see `test_gradient_checkpointing_gradients_match`
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:455: The layers run twice per forward (image and text), see `test_gradient_checkpointing_gradients_match`
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:461: The layers run twice per forward (image and text), see `test_gradient_checkpointing_gradients_match`
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:572: test is slow
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:502: test is slow
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:518: test is slow
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:489: test is slow
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:532: test is slow
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:550: test is slow
+SKIPPED [1] tests/test_processing_common.py:1745: Processor has no chat template
+SKIPPED [1] .:0: test requires librosa
+SKIPPED [4] tests/test_processing_common.py:1413: Processor has no chat template
+SKIPPED [2] .:0: test requires Torchcodec
+SKIPPED [1] tests/test_processing_common.py:1485: Processor has no chat template
+SKIPPED [2] tests/test_processing_common.py:1501: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1822: Processor has no chat template
+SKIPPED [2] tests/test_processing_common.py:1494: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1507: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1584: test requires Torchcodec
+SKIPPED [1] tests/test_processing_common.py:1435: test requires librosa
+SKIPPED [1] tests/test_processing_common.py:1672: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1711: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1236: Processor doesn't accept chat templates at input
+SKIPPED [1] tests/test_processing_common.py:1275: Processor doesn't accept chat templates at input
+SKIPPED [1] tests/test_processing_common.py:1186: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1870: Processor doesn't support `_get_num_multimodal_tokens` yet
+SKIPPED [1] tests/test_processing_common.py:2013: Processor doesn't support `_get_num_multimodal_tokens` yet
+SKIPPED [1] tests/test_processing_common.py:1937: Processor doesn't support `_get_num_multimodal_tokens` yet
+SKIPPED [1] tests/test_processing_common.py:1173: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1173: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1194: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1194: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:895: <class 'transformers.models.beit3.processing_beit3.Beit3Processor'> has no special multimodal tokens.
+SKIPPED [1] tests/test_processing_common.py:2067: Processor doesn't support `_get_num_multimodal_tokens` yet
+SKIPPED [1] tests/test_processing_common.py:1190: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1190: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:685: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:685: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1169: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1169: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1177: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1177: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1181: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1181: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+= 395 passed, 250 skipped, 15 warnings, 6303 subtests passed in 97.09s (0:01:37) =
+
+--- stderr ---
+
+
+######## pytest [RUN_SLOW=1]
+eling_common.py:4414: Beit3ForVisualReasoningTest doesn't have the attribute `_torch_compile_train_cls`.
+SKIPPED [1] tests/test_modeling_common.py:994: Beit3ForVisualReasoning class has no _keep_in_fp32_modules or _keep_in_fp32_modules_strict attribute defined
+SKIPPED [1] tests/test_modeling_common.py:958: Beit3ForVisualReasoning has no _keep_in_fp32_modules nor _keep_in_fp32_modules_strict attribute defined
+SKIPPED [2] tests/test_modeling_common.py:6544: This model has no `base_model_class` defined in tester.
+SKIPPED [6] tests/test_modeling_common.py:6458: This model has no `base_model_class` defined in tester.
+SKIPPED [2] tests/test_modeling_common.py:6799: This model has no `base_model_class` defined in tester.
+SKIPPED [1] tests/test_modeling_common.py:5169: No conversion found for <class 'transformers.models.beit3.modeling_beit3.Beit3ForVisualReasoning'>
+SKIPPED [1] tests/test_modeling_common.py:4025: Beit3ForVisualReasoning does not support SDPA
+SKIPPED [1] tests/test_modeling_common.py:4586: Beit3ForVisualReasoningTest doesn't have the attribute `_torch_compile_train_cls`.
+SKIPPED [2] tests/test_modeling_common.py:6738: This model has no `base_model_class` defined in tester.
+SKIPPED [1] tests/test_modeling_common.py:5293: No conversion found for <class 'transformers.models.beit3.modeling_beit3.Beit3ForImageTextRetrieval'>
+SKIPPED [3] tests/test_modeling_common.py:4103: Beit3ForImageTextRetrieval does not support grouped_mm
+SKIPPED [1] tests/test_modeling_common.py:4414: Beit3ForImageTextRetrievalTest doesn't have the attribute `_torch_compile_train_cls`.
+SKIPPED [1] tests/test_modeling_common.py:994: Beit3ForImageTextRetrieval class has no _keep_in_fp32_modules or _keep_in_fp32_modules_strict attribute defined
+SKIPPED [1] tests/test_modeling_common.py:958: Beit3ForImageTextRetrieval has no _keep_in_fp32_modules nor _keep_in_fp32_modules_strict attribute defined
+SKIPPED [1] tests/test_modeling_common.py:5169: No conversion found for <class 'transformers.models.beit3.modeling_beit3.Beit3ForImageTextRetrieval'>
+SKIPPED [1] tests/test_modeling_common.py:4025: Beit3ForImageTextRetrieval does not support SDPA
+SKIPPED [1] tests/test_modeling_common.py:4586: Beit3ForImageTextRetrievalTest doesn't have the attribute `_torch_compile_train_cls`.
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:449: The layers run twice per forward (image and text), see `test_gradient_checkpointing_gradients_match`
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:455: The layers run twice per forward (image and text), see `test_gradient_checkpointing_gradients_match`
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:461: The layers run twice per forward (image and text), see `test_gradient_checkpointing_gradients_match`
+SKIPPED [1] tests/test_processing_common.py:1745: Processor has no chat template
+SKIPPED [1] .:0: test requires librosa
+SKIPPED [4] tests/test_processing_common.py:1413: Processor has no chat template
+SKIPPED [2] .:0: test requires Torchcodec
+SKIPPED [1] tests/test_processing_common.py:1485: Processor has no chat template
+SKIPPED [2] tests/test_processing_common.py:1501: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1822: Processor has no chat template
+SKIPPED [2] tests/test_processing_common.py:1494: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1507: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1584: test requires Torchcodec
+SKIPPED [1] tests/test_processing_common.py:1435: test requires librosa
+SKIPPED [1] tests/test_processing_common.py:1672: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1711: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1236: Processor doesn't accept chat templates at input
+SKIPPED [1] tests/test_processing_common.py:1275: Processor doesn't accept chat templates at input
+SKIPPED [1] tests/test_processing_common.py:1186: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1870: Processor doesn't support `_get_num_multimodal_tokens` yet
+SKIPPED [1] tests/test_processing_common.py:2013: Processor doesn't support `_get_num_multimodal_tokens` yet
+SKIPPED [1] tests/test_processing_common.py:1937: Processor doesn't support `_get_num_multimodal_tokens` yet
+SKIPPED [1] tests/test_processing_common.py:1173: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1173: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1194: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1194: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:895: <class 'transformers.models.beit3.processing_beit3.Beit3Processor'> has no special multimodal tokens.
+SKIPPED [1] tests/test_processing_common.py:2067: Processor doesn't support `_get_num_multimodal_tokens` yet
+SKIPPED [1] tests/test_processing_common.py:1190: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1190: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:685: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:685: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1169: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1169: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1177: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1177: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1181: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1181: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+= 422 passed, 223 skipped, 18 warnings, 6303 subtests passed in 175.17s (0:02:55) =
+
+--- stderr ---
+
+Stopping app - local entrypoint completed.
+✓ App completed. View run at
+[private URL removed]
+exit 0

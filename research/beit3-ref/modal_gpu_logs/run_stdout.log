@@ -1,0 +1,705 @@
+✓ Initialized. View run at
+[private URL removed]
+Building image [run ID]
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install accelerate datasets einops fairscale kernels==0.19.1 numpy parameterized pillow psutil pytest pytest-timeout pytest-xdist regex requests safetensors sentencepiece==0.2.0 timm torch torchvision transformers
+Looking in indexes: [private URL removed]
+Collecting accelerate
+  Downloading [private URL removed] (19 kB)
+Collecting datasets
+  Downloading [private URL removed] (24 kB)
+Collecting einops
+  Downloading [private URL removed] (13 kB)
+Collecting fairscale
+  Downloading [private URL removed] (266 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting kernels==0.19.1
+  Downloading [private URL removed] (3.2 kB)
+Collecting numpy
+  Downloading [private URL removed] (6.6 kB)
+Collecting parameterized
+  Downloading [private URL removed] (18 kB)
+Collecting pillow
+  Downloading [private URL removed] (9.1 kB)
+Collecting psutil
+  Downloading [private URL removed] (22 kB)
+Collecting pytest
+  Downloading [private URL removed] (7.9 kB)
+Collecting pytest-timeout
+  Downloading [private URL removed] (20 kB)
+Collecting pytest-xdist
+  Downloading [private URL removed] (3.0 kB)
+Collecting regex
+  Downloading [private URL removed] (40 kB)
+Collecting requests
+  Downloading [private URL removed] (4.8 kB)
+Collecting safetensors
+  Downloading [private URL removed] (4.2 kB)
+Collecting sentencepiece==0.2.0
+  Downloading [private URL removed] (7.7 kB)
+Collecting timm
+  Downloading [private URL removed] (42 kB)
+Collecting torch
+  Downloading [private URL removed] (36 kB)
+Collecting torchvision
+  Downloading [private URL removed] (5.7 kB)
+Collecting transformers
+  Downloading [private URL removed] (31 kB)
+Collecting huggingface-hub>=1.32.0 (from kernels==0.19.1)
+  Downloading [private URL removed] (16 kB)
+Collecting packaging>=20.0 (from kernels==0.19.1)
+  Downloading [private URL removed] (3.5 kB)
+Collecting pyyaml>=6 (from kernels==0.19.1)
+  Downloading [private URL removed] (2.3 kB)
+Collecting tomlkit>=0.13.3 (from kernels==0.19.1)
+  Downloading [private URL removed] (3.4 kB)
+Collecting filelock (from datasets)
+  Downloading [private URL removed] (2.3 kB)
+Collecting pyarrow>=24.0.0 (from datasets)
+  Downloading [private URL removed] (3.0 kB)
+Collecting dill<0.4.2,>=0.3.0 (from datasets)
+  Downloading [private URL removed] (10 kB)
+Collecting pandas (from datasets)
+  Downloading [private URL removed] (16 kB)
+Collecting tqdm>=4.66.3 (from datasets)
+  Downloading [private URL removed] (57 kB)
+Collecting xxhash (from datasets)
+  Downloading [private URL removed] (18 kB)
+Collecting multiprocess<0.70.20 (from datasets)
+  Downloading [private URL removed] (7.5 kB)
+Collecting fsspec<=2026.9.0,>=2023.1.0 (from datasets)
+  Downloading [private URL removed] (10 kB)
+Collecting click<9.0.0,>=8.4.2 (from huggingface-hub>=1.32.0->kernels==0.19.1)
+  Downloading [private URL removed] (2.6 kB)
+Collecting hf-xet<2.0.0,>=1.6.0 (from huggingface-hub>=1.32.0->kernels==0.19.1)
+  Downloading [private URL removed] (4.9 kB)
+Collecting httpx2<3,>=2.0.0 (from huggingface-hub>=1.32.0->kernels==0.19.1)
+  Downloading [private URL removed] (12 kB)
+Collecting typing-extensions>=4.1.0 (from huggingface-hub>=1.32.0->kernels==0.19.1)
+  Downloading [private URL removed] (3.3 kB)
+Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface-hub>=1.32.0->kernels==0.19.1)
+  Downloading [private URL removed] (4.7 kB)
+Collecting httpcore2==2.17.0 (from httpx2<3,>=2.0.0->huggingface-hub>=1.32.0->kernels==0.19.1)
+  Downloading [private URL removed] (29 kB)
+Collecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface-hub>=1.32.0->kernels==0.19.1)
+  Downloading [private URL removed] (7.2 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface-hub>=1.32.0->kernels==0.19.1)
+  Downloading [private URL removed] (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.17.0->httpx2<3,>=2.0.0->huggingface-hub>=1.32.0->kernels==0.19.1)
+  Downloading [private URL removed] (8.3 kB)
+Collecting iniconfig>=2 (from pytest)
+  Downloading [private URL removed] (2.8 kB)
+Collecting pluggy<2,>=1.6 (from pytest)
+  Downloading [private URL removed] (5.0 kB)
+Collecting pygments>=2.15 (from pytest)
+  Downloading [private URL removed] (2.5 kB)
+Collecting execnet>=2.1 (from pytest-xdist)
+  Downloading [private URL removed] (2.9 kB)
+Collecting charset_normalizer<4,>=2 (from requests)
+  Downloading [private URL removed] (43 kB)
+Collecting urllib3<3,>=1.26 (from requests)
+  Downloading [private URL removed] (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests)
+  Downloading [private URL removed] (2.5 kB)
+Collecting setuptools>=77.0.3 (from torch)
+  Downloading [private URL removed] (6.6 kB)
+Collecting sympy>=1.13.3 (from torch)
+  Downloading [private URL removed] (12 kB)
+Collecting networkx>=2.5.1 (from torch)
+  Downloading [private URL removed] (6.8 kB)
+Collecting jinja2 (from torch)
+  Downloading [private URL removed] (2.9 kB)
+Collecting cuda-toolkit==13.2.2 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
+  Downloading [private URL removed] (20 kB)
+Collecting cuda-bindings<14,>=13.0.3 (from torch)
+  Downloading [private URL removed] (2.5 kB)
+Collecting nvidia-cudnn-cu13==9.26.0.51 (from torch)
+  Downloading [private URL removed] (1.9 kB)
+Collecting nvidia-cusparselt-cu13==0.8.1 (from torch)
+  Downloading [private URL removed] (12 kB)
+Collecting nvidia-nccl-cu13==2.30.7 (from torch)
+  Downloading [private URL removed] (2.1 kB)
+Collecting nvidia-nvshmem-cu13==3.7.2 (from torch)
+  Downloading [private URL removed] (2.2 kB)
+Collecting triton~=3.9.0 (from torch)
+  Downloading [private URL removed] (978 bytes)
+Collecting nvidia-cublas==13.4.1.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
+  Downloading [private URL removed] (1.8 kB)
+Collecting nvidia-cuda-nvrtc==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
+  Downloading [private URL removed] (1.8 kB)
+Collecting nvidia-cuda-runtime==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
+  Downloading [private URL removed] (1.8 kB)
+Collecting nvidia-cufft==12.2.0.57.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
+  Downloading [private URL removed] (1.8 kB)
+Collecting nvidia-nvjitlink<14,>=13.2.86 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
+  Downloading [private URL removed] (1.8 kB)
+Collecting nvidia-cufile==1.17.1.22.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
+  Downloading [private URL removed] (1.8 kB)
+Collecting nvidia-cuda-cupti==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
+  Downloading [private URL removed] (1.8 kB)
+Collecting nvidia-cusolver==12.2.0.11.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
+  Downloading [private URL removed] (1.9 kB)
+Collecting nvidia-cusparse==12.7.10.12.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
+  Downloading [private URL removed] (1.8 kB)
+Collecting nvidia-nvtx==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
+  Downloading [private URL removed] (1.9 kB)
+Collecting nvidia-cuda-cccl (from nvidia-nvshmem-cu13==3.7.2->torch)
+  Downloading [private URL removed] (1.7 kB)
+Collecting cuda-pathfinder>=1.4.2 (from cuda-bindings<14,>=13.0.3->torch)
+  Downloading [private URL removed] (1.9 kB)
+Collecting tokenizers<0.24.0,>=0.23.1 (from transformers)
+  Downloading [private URL removed] (9.8 kB)
+Collecting typer (from transformers)
+  Downloading [private URL removed] (16 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch)
+  Downloading [private URL removed] (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch)
+  Downloading [private URL removed] (2.7 kB)
+Collecting python-dateutil>=2.9.0 (from pandas->datasets)
+  Downloading [private URL removed] (7.3 kB)
+Collecting tzdata (from python-dateutil>=2.9.0->pandas->datasets)
+  Downloading [private URL removed] (1.4 kB)
+Collecting pydantic>=2.5.3 (from typer->transformers)
+  Downloading [private URL removed] (143 kB)
+Collecting shellingham>=1.3.0 (from typer->transformers)
+  Downloading [private URL removed] (3.5 kB)
+Collecting rich>=13.8.0 (from typer->transformers)
+  Downloading [private URL removed] (18 kB)
+Collecting annotated-doc>=0.0.2 (from typer->transformers)
+  Downloading [private URL removed] (6.4 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.5.3->typer->transformers)
+  Downloading [private URL removed] (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.5.3->typer->transformers)
+  Downloading [private URL removed] (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic>=2.5.3->typer->transformers)
+  Downloading [private URL removed] (2.6 kB)
+Collecting markdown-it-py>=2.2.0 (from rich>=13.8.0->typer->transformers)
+  Downloading [private URL removed] (7.9 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.8.0->typer->transformers)
+  Downloading [private URL removed] (1.6 kB)
+Downloading [private URL removed] (2.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 137.1 MB/s  0:00:00
+Downloading [private URL removed] (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 1.1 GB/s  0:00:00
+Downloading [private URL removed] (389 kB)
+Downloading [private URL removed] (608 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 608.3/608.3 kB 811.6 MB/s  0:00:00
+Downloading [private URL removed] (120 kB)
+Downloading [private URL removed] (221 kB)
+Downloading [private URL removed] (863 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 863.6/863.6 kB 1.1 GB/s  0:00:00
+Downloading [private URL removed] (126 kB)
+Downloading [private URL removed] (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 812.0 MB/s  0:00:00
+Downloading [private URL removed] (100 kB)
+Downloading [private URL removed] (86 kB)
+Downloading [private URL removed] (144 kB)
+Downloading [private URL removed] (65 kB)
+Downloading [private URL removed] (16.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 1.3 GB/s  0:00:00
+Downloading [private URL removed] (20 kB)
+Downloading [private URL removed] (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 1.4 GB/s  0:00:00
+Downloading [private URL removed] (155 kB)
+Downloading [private URL removed] (411 kB)
+Downloading [private URL removed] (27 kB)
+Downloading [private URL removed] (14 kB)
+Downloading [private URL removed] (46 kB)
+Downloading [private URL removed] (813 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 813.5/813.5 kB 850.4 MB/s  0:00:00
+Downloading [private URL removed] (73 kB)
+Downloading [private URL removed] (263 kB)
+Downloading [private URL removed] (69 kB)
+Downloading [private URL removed] (135 kB)
+Downloading [private URL removed] (516 kB)
+Downloading [private URL removed] (2.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 884.5 MB/s  0:00:00
+Downloading [private URL removed] (539.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 539.1/539.1 MB 1.6 GB/s  0:00:00
+Downloading [private URL removed] (2.6 kB)
+Downloading [private URL removed] (519.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 519.2/519.2 MB 1.3 GB/s  0:00:00
+Downloading [private URL removed] (170.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 170.1/170.1 MB 1.6 GB/s  0:00:00
+Downloading [private URL removed] (216.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 216.0/216.0 MB 1.5 GB/s  0:00:00
+Downloading [private URL removed] (135.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.4/135.4 MB 1.5 GB/s  0:00:00
+Downloading [private URL removed] (8.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.4/8.4 MB 1.6 GB/s  0:00:00
+Downloading [private URL removed] (404.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 404.9/404.9 MB 1.5 GB/s  0:00:00
+Downloading [private URL removed] (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 1.3 GB/s  0:00:00
+Downloading [private URL removed] (47.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.0/47.0 MB 1.5 GB/s  0:00:00
+Downloading [private URL removed] (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 811.6 MB/s  0:00:00
+Downloading [private URL removed] (218.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.3/218.3 MB 1.3 GB/s  0:00:00
+Downloading [private URL removed] (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 859.2 MB/s  0:00:00
+Downloading [private URL removed] (227.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 227.9/227.9 MB 1.4 GB/s  0:00:00
+Downloading [private URL removed] (151.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 151.0/151.0 MB 1.0 GB/s  0:00:00
+Downloading [private URL removed] (46.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.6/46.6 MB 1.1 GB/s  0:00:00
+Downloading [private URL removed] (153 kB)
+Downloading [private URL removed] (285.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 285.8/285.8 MB 1.2 GB/s  0:00:00
+Downloading [private URL removed] (7.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.6/7.6 MB 1.3 GB/s  0:00:00
+Downloading [private URL removed] (13.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.6/13.6 MB 1.3 GB/s  0:00:00
+Downloading [private URL removed] (3.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 1.0 GB/s  0:00:00
+Downloading [private URL removed] (134 kB)
+Downloading [private URL removed] (127 kB)
+Downloading [private URL removed] (63 kB)
+Downloading [private URL removed] (40 kB)
+Downloading [private URL removed] (244 kB)
+Downloading [private URL removed] (37 kB)
+Downloading [private URL removed] (7.6 kB)
+Downloading [private URL removed] (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 976.4 MB/s  0:00:00
+Downloading [private URL removed] (140 kB)
+Downloading [private URL removed] (55.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 1.4 GB/s  0:00:00
+Downloading [private URL removed] (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 1.0 GB/s  0:00:00
+Downloading [private URL removed] (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 966.6 MB/s  0:00:00
+Downloading [private URL removed] (876 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 1.2 GB/s  0:00:00
+Downloading [private URL removed] (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 1.0 GB/s  0:00:00
+Downloading [private URL removed] (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 1.0 GB/s  0:00:00
+Downloading [private URL removed] (55 kB)
+Downloading [private URL removed] (80 kB)
+Downloading [private URL removed] (19 kB)
+Downloading [private URL removed] (45 kB)
+Downloading [private URL removed] (134 kB)
+Downloading [private URL removed] (22 kB)
+Downloading [private URL removed] (4.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 1.1 GB/s  0:00:00
+Downloading [private URL removed] (12.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 1.0 GB/s  0:00:00
+Downloading [private URL removed] (92 kB)
+Downloading [private URL removed] (121 kB)
+Downloading [private URL removed] (5.3 kB)
+Downloading [private URL removed] (494 kB)
+Downloading [private URL removed] (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 988.6 MB/s  0:00:00
+Downloading [private URL removed] (13 kB)
+Downloading [private URL removed] (310 kB)
+Downloading [private URL removed] (96 kB)
+Downloading [private URL removed] (10.0 kB)
+Downloading [private URL removed] (9.8 kB)
+Downloading [private URL removed] (14 kB)
+Downloading [private URL removed] (348 kB)
+Downloading [private URL removed] (471 kB)
+Building wheels for collected packages: fairscale
+  Building wheel for fairscale (pyproject.toml): started
+  Building wheel for fairscale (pyproject.toml): finished with status 'done'
+  Created wheel for fairscale: filename=fairscale-0.4.13-py3-none-any.whl size=332208 sha256=ae4f2d90fb14981e36cf7f77883932ffdb4ec0b50e0d8240b52679a613d5ba2f
+  Stored in directory: /tmp/pip-ephem-wheel-cache-_8j6lcdv/wheels/7f/39/eb/0ee8e9234c8d2c1c4ddf9cdacfb2476e2beb2e8141ed7e02c6
+Successfully built fairscale
+Installing collected packages: sentencepiece, nvidia-cusparselt-cu13, mpmath, cuda-toolkit, xxhash, urllib3, tzdata, typing-extensions, truststore, triton, tqdm, tomlkit, sympy, shellingham, setuptools, safetensors, regex, pyyaml, pygments, pyarrow, psutil, pluggy, pillow, parameterized, packaging, nvidia-nvtx, nvidia-nvjitlink, nvidia-nccl-cu13, nvidia-cufile, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, numpy, networkx, mdurl, MarkupSafe, iniconfig, idna, hf-xet, h11, fsspec, filelock, execnet, einops, dill, cuda-pathfinder, click, charset_normalizer, certifi, annotated-types, annotated-doc, typing-inspection, requests, python-dateutil, pytest, pydantic-core, nvidia-nvshmem-cu13, nvidia-cusparse, nvidia-cufft, nvidia-cublas, multiprocess, markdown-it-py, jinja2, httpcore2, cuda-bindings, anyio, rich, pytest-xdist, pytest-timeout, pydantic, pandas, nvidia-cusolver, nvidia-cudnn-cu13, httpx2, typer, huggingface-hub, torch, tokenizers, kernels, datasets, transformers, torchvision, fairscale, accelerate, timm
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 65.5.1
+    Uninstalling setuptools-65.5.1:
+      Successfully uninstalled setuptools-65.5.1
+
+Successfully installed MarkupSafe-3.0.4 accelerate-1.16.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 cuda-bindings-13.5.0 cuda-pathfinder-1.9.1 cuda-toolkit-13.2.2 datasets-5.2.0 dill-0.4.1 einops-0.8.2 execnet-2.1.2 fairscale-0.4.13 filelock-4.3.2 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.0 httpcore2-2.17.0 httpx2-2.17.0 huggingface-hub-2.5.0 idna-3.20 iniconfig-2.3.1 jinja2-3.1.6 kernels-0.19.1 markdown-it-py-4.3.0 mdurl-0.1.2 mpmath-1.3.0 multiprocess-0.70.19 networkx-3.6.1 numpy-2.4.6 nvidia-cublas-13.4.1.3 nvidia-cuda-cccl-13.3.5.0.6 nvidia-cuda-cupti-13.2.86 nvidia-cuda-nvrtc-13.2.86 nvidia-cuda-runtime-13.2.86 nvidia-cudnn-cu13-9.26.0.51 nvidia-cufft-12.2.0.57 nvidia-cufile-1.17.1.22 nvidia-cusolver-12.2.0.11 nvidia-cusparse-12.7.10.12 nvidia-cusparselt-cu13-0.8.1 nvidia-nccl-cu13-2.30.7 nvidia-nvjitlink-13.5.37 nvidia-nvshmem-cu13-3.7.2 nvidia-nvtx-13.2.86 packaging-26.4 pandas-3.1.2 parameterized-0.9.0 pillow-13.0.0 pluggy-1.7.0 psutil-7.2.2 pyarrow-26.0.1 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pytest-9.2.0 pytest-timeout-2.4.0 pytest-xdist-3.8.0 python-dateutil-4.0.0 pyyaml-6.0.4 regex-2026.11.30 requests-2.34.2 rich-15.0.0 safetensors-0.8.0 sentencepiece-0.2.0 setuptools-84.2.1 shellingham-1.5.4 sympy-1.14.0 timm-1.0.31 tokenizers-0.23.3 tomlkit-0.15.3 torch-2.15.0 torchvision-0.29.2 tqdm-4.70.1 transformers-5.24.1 triton-3.9.0 truststore-0.10.5 typer-0.29.3 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 xxhash-4.1.0
+
+[notice] A new release of pip is available: 25.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 5.67s
+
+Built image [run ID] in 64.13s
+
+
+Building image [run ID]
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install torchscale --no-deps
+Looking in indexes: [private URL removed]
+Collecting torchscale
+  Downloading [private URL removed] (11 kB)
+Downloading [private URL removed] (71 kB)
+Installing collected packages: torchscale
+Successfully installed torchscale-0.3.0
+
+[notice] A new release of pip is available: 25.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 1.65s
+
+Built image [run ID] in 3.82s
+
+
+Building image [run ID]
+
+=> Step 0: FROM base
+
+=> Step 1: ENV PYTHONPATH=/root/repo/src
+
+=> Step 2: ENV HF_HUB_DISABLE_PROGRESS_BARS=1
+Saving image...
+Image saved, took 1.44s
+
+Built image [run ID] in 2.79s
+
+
+✓ Created objects.
+├── ✓ Uploaded ./research/beit3-ref/scripts/modal_gpu_full.py
+├── ✓ Uploaded ./research/beit3-ref/fixtures
+├── ✓ Uploaded ./setup.py
+├── ✓ Uploaded ./research/beit3-ref/tok
+├── ✓ Uploaded ./pyproject.toml
+├── ✓ Uploaded ./conftest.py
+├── ✓ Uploaded ./research/beit3-ref/weights
+├── ✓ Uploaded ./research/beit3-ref/modal_scripts
+├── ✓ Uploaded ./research/beit3-ref/converted
+├── ✓ Uploaded ./research/beit3-ref/unilm
+├── ✓ Uploaded ./utils
+├── ✓ Uploaded ./tests
+├── ✓ Uploaded ./src/transformers
+├── ✓ Created Function parity.
+└── ✓ Created Function pytests.
+######## flash per-class
+$ python -c
+import torch, sys
+sys.path.insert(0, '/root/repo')
+from torch.nn.attention import sdpa_kernel
+from tests.models.beit3 import test_modeling_beit3 as T
+t = T.Beit3ModelTest('test_model'); t.setUp()
+for cls in t.all_model_classes:
+    cfg, inp = t.model_tester.prepare_config_and_inputs_for_common()
+    m = cls(cfg).to('cuda', torch.float16).eval(); m.config._attn_implementation = 'sdpa'
+    inp = {k: (v.to('cuda', torch.float16) if v.is_floating_point() else v.to('cuda')) for k, v in inp.items() if k != 'attention_mask'}
+    try:
+        with sdpa_kernel(torch.nn.attention.SDPBackend.FLASH_ATTENTION), torch.no_grad(): m(**inp)
+        print('FLASH OK  ', cls.__name__)
+    except Exception as e: print('FLASH FAIL', cls.__name__, str(e)[:80])
+  (exit 0)
+FLASH OK   Beit3Model
+FLASH OK   Beit3ForImageClassification
+FLASH OK   Beit3ForVisualQuestionAnswering
+FLASH FAIL Beit3ForCaptioning No available kernel. Aborting execution.
+
+--- stderr ---
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/root/repo/src/transformers/integrations/sdpa_attention.py:182: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:1387.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/root/repo/src/transformers/integrations/sdpa_attention.py:182: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:618.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/root/repo/src/transformers/integrations/sdpa_attention.py:182: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:1389.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/root/repo/src/transformers/integrations/sdpa_attention.py:182: UserWarning: Flash Attention does not support non-null attn_mask. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:279.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/root/repo/src/transformers/integrations/sdpa_attention.py:182: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:1391.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/root/repo/src/transformers/integrations/sdpa_attention.py:182: UserWarning: cuDNN attention has been runtime disabled. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:1065.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+
+
+######## parity_base
+$ python /root/ref/scripts/gpu_shim.py /root/ref/scripts/parity_base.py  (exit 0)
+[shim] device=NVIDIA A10G
+eager  image  final max|diff|=2.75e-04  per-layer max|diff|=7.21e-02
+eager  text   final max|diff|=9.00e-04  per-layer max|diff|=4.79e-03
+eager  joint  final max|diff|=2.54e-03  per-layer max|diff|=8.13e-02
+sdpa   image  final max|diff|=3.40e-04  per-layer max|diff|=8.83e-02
+sdpa   text   final max|diff|=8.09e-04  per-layer max|diff|=4.76e-03
+sdpa   joint  final max|diff|=3.20e-03  per-layer max|diff|=1.01e-01
+[shim] top-level GPU module calls: 6; params on cuda check done
+
+--- stderr ---
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+
+######## parity_fp64
+$ python /root/ref/scripts/gpu_shim.py /root/ref/scripts/parity_fp64.py  (exit 0)
+[shim] device=NVIDIA A10G
+fp64 eager image  max|diff| = 0.00e+00
+fp64 eager text   max|diff| = 0.00e+00
+fp64 eager joint  max|diff| = 5.29e-13
+fp64 sdpa  image  max|diff| = 8.07e-05
+fp64 sdpa  text   max|diff| = 2.05e-05
+fp64 sdpa  joint  max|diff| = 1.25e-04
+[shim] top-level GPU module calls: 12; params on cuda check done
+
+--- stderr ---
+/usr/local/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+
+
+######## parity_cls
+$ python /root/ref/scripts/gpu_shim.py /root/ref/scripts/parity_cls.py  (exit 0)
+[shim] device=NVIDIA A10G
+HF vs original max|diff|: 4.5299530029296875e-06
+HF vs timm     max|diff|: 3.814697265625e-06
+original vs timm max|diff|: 3.5762786865234375e-06
+HF [285, 281, 761] [0.427, 0.2195, 0.1426]
+orig [285, 281, 761] [0.427, 0.2195, 0.1426]
+timm [285, 281, 761] [0.427, 0.2195, 0.1426]
+[shim] top-level GPU module calls: 7; params on cuda check done
+
+--- stderr ---
+/usr/local/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+
+######## parity_heads
+$ python /root/ref/scripts/gpu_shim.py /root/ref/scripts/parity_heads.py  (exit 0)
+[shim] device=NVIDIA A10G
+VQA 480
+  original load: <All keys matched successfully>
+  logits: max|diff| = 1.14e-05   (ref absmax 24.84)
+  top3 answers HF: [931, 289, 625] orig: [931, 289, 625]
+NLVR2 224
+  original load: <All keys matched successfully>
+  logits: max|diff| = 1.67e-06   (ref absmax 6.36)
+  probs HF: [[0.9999970197677612, 3.0295507258415455e-06], [0.9994378685951233, 0.00056206074077636]] orig: [[0.9999970197677612, 3.0295477699837647e-06], [0.9994378685951233, 0.000562062079552561]]
+Retrieval 384
+  original load: <All keys matched successfully>
+  image_embeds: max|diff| = 1.14e-07   (ref absmax 0.13)
+  text_embeds: max|diff| = 4.47e-08   (ref absmax 0.28)
+  logits_per_image: max|diff| = 7.63e-06   (ref absmax 63.82)
+  best caption per image HF: [0, 0] orig: [0, 0]
+  contrastive loss HF 8.717437 vs original 8.717437
+Captioning 480
+  original load: <All keys matched successfully>
+  logits (valid text positions) max|diff| = 3.05e-05  (ref absmax 36.4)
+  argmax equal: True
+[shim] top-level GPU module calls: 25; params on cuda check done
+
+--- stderr ---
+/usr/local/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+
+
+######## parity_large_random
+$ python /root/ref/scripts/gpu_shim.py /root/ref/scripts/parity_large_random.py  (exit 0)
+[shim] device=NVIDIA A10G
+<All keys matched successfully>
+large eager image      max|diff| = 0.00e+00  (|ref| max 4.6)
+large eager image+mask max|diff| = 0.00e+00  (|ref| max 5.5)
+large eager joint+pad  max|diff| = 6.20e-06  (|ref| max 4.6)
+large sdpa  image      max|diff| = 5.36e-06  (|ref| max 4.6)
+large sdpa  image+mask max|diff| = 5.25e-06  (|ref| max 5.5)
+large sdpa  joint+pad  max|diff| = 6.88e-06  (|ref| max 4.6)
+[shim] top-level GPU module calls: 12; params on cuda check done
+
+--- stderr ---
+/usr/local/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+
+
+######## parity_large_real
+$ python /root/ref/scripts/gpu_shim.py /root/ref/scripts/parity_large_real.py  (exit 0)
+[shim] device=NVIDIA A10G
+orig load: <All keys matched successfully>
+params (M): 672.698368
+LARGE real weights image     max|diff| = 8.12e-05  (|ref| max 15.7, mean 0.86)
+LARGE real weights text      max|diff| = 4.27e-04  (|ref| max 187.3, mean 2.52)
+LARGE real weights joint+pad max|diff| = 5.79e-04  (|ref| max 240.8, mean 0.91)
+[shim] top-level GPU module calls: 6; params on cuda check done
+
+--- stderr ---
+/usr/local/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+
+
+######## caption_generate
+$ python /root/ref/scripts/gpu_shim.py /root/ref/scripts/caption_generate.py  (exit 0)
+[shim] device=NVIDIA A10G
+original greedy: Two cats laying on a couch with a remote control.
+HF generate    : Two cats laying on a couch with a remote control.
+token ids identical: True 13
+[shim] top-level GPU module calls: 26; params on cuda check done
+
+--- stderr ---
+/usr/local/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+
+
+######## pytest [default]
+t3.Beit3Model'> has no axial RoPE layer defined.
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:313: The two images of each sample are stacked along the batch dimension in the hidden states
+SKIPPED [1] tests/test_modeling_common.py:5293: No conversion found for <class 'transformers.models.beit3.modeling_beit3.Beit3ForVisualReasoning'>
+SKIPPED [3] tests/test_modeling_common.py:4103: Beit3ForVisualReasoning does not support grouped_mm
+SKIPPED [1] tests/test_modeling_common.py:994: Beit3ForVisualReasoning class has no _keep_in_fp32_modules or _keep_in_fp32_modules_strict attribute defined
+SKIPPED [1] tests/test_modeling_common.py:958: Beit3ForVisualReasoning has no _keep_in_fp32_modules nor _keep_in_fp32_modules_strict attribute defined
+SKIPPED [2] tests/test_modeling_common.py:6544: This model has no `base_model_class` defined in tester.
+SKIPPED [6] tests/test_modeling_common.py:6458: This model has no `base_model_class` defined in tester.
+SKIPPED [2] tests/test_modeling_common.py:6799: This model has no `base_model_class` defined in tester.
+SKIPPED [1] tests/test_modeling_common.py:5169: No conversion found for <class 'transformers.models.beit3.modeling_beit3.Beit3ForVisualReasoning'>
+SKIPPED [1] tests/test_modeling_common.py:4025: Beit3ForVisualReasoning does not support SDPA
+SKIPPED [2] tests/test_modeling_common.py:4107: test is slow
+SKIPPED [2] tests/test_modeling_common.py:6738: This model has no `base_model_class` defined in tester.
+SKIPPED [1] tests/test_modeling_common.py:5293: No conversion found for <class 'transformers.models.beit3.modeling_beit3.Beit3ForImageTextRetrieval'>
+SKIPPED [3] tests/test_modeling_common.py:4103: Beit3ForImageTextRetrieval does not support grouped_mm
+SKIPPED [1] tests/test_modeling_common.py:994: Beit3ForImageTextRetrieval class has no _keep_in_fp32_modules or _keep_in_fp32_modules_strict attribute defined
+SKIPPED [1] tests/test_modeling_common.py:958: Beit3ForImageTextRetrieval has no _keep_in_fp32_modules nor _keep_in_fp32_modules_strict attribute defined
+SKIPPED [1] tests/test_modeling_common.py:5169: No conversion found for <class 'transformers.models.beit3.modeling_beit3.Beit3ForImageTextRetrieval'>
+SKIPPED [1] tests/test_modeling_common.py:4025: Beit3ForImageTextRetrieval does not support SDPA
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:388: The layers run twice per forward (image and text), see `test_gradient_checkpointing_gradients_match`
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:394: The layers run twice per forward (image and text), see `test_gradient_checkpointing_gradients_match`
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:400: The layers run twice per forward (image and text), see `test_gradient_checkpointing_gradients_match`
+SKIPPED [1] tests/test_processing_common.py:1745: Processor has no chat template
+SKIPPED [1] .:0: test requires librosa
+SKIPPED [4] tests/test_processing_common.py:1413: Processor has no chat template
+SKIPPED [2] .:0: test requires Torchcodec
+SKIPPED [1] tests/test_processing_common.py:1485: Processor has no chat template
+SKIPPED [2] tests/test_processing_common.py:1501: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1822: Processor has no chat template
+SKIPPED [2] tests/test_processing_common.py:1494: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1507: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1584: test requires Torchcodec
+SKIPPED [1] tests/test_processing_common.py:1435: test requires librosa
+SKIPPED [1] tests/test_processing_common.py:1672: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1711: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1236: Processor doesn't accept chat templates at input
+SKIPPED [1] tests/test_processing_common.py:1275: Processor doesn't accept chat templates at input
+SKIPPED [1] tests/test_processing_common.py:1186: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1870: Processor doesn't support `_get_num_multimodal_tokens` yet
+SKIPPED [1] tests/test_processing_common.py:2013: Processor doesn't support `_get_num_multimodal_tokens` yet
+SKIPPED [1] tests/test_processing_common.py:1937: Processor doesn't support `_get_num_multimodal_tokens` yet
+SKIPPED [1] tests/test_processing_common.py:1173: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1173: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1194: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1194: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:895: <class 'transformers.models.beit3.processing_beit3.Beit3Processor'> has no special multimodal tokens.
+SKIPPED [1] tests/test_processing_common.py:2067: Processor doesn't support `_get_num_multimodal_tokens` yet
+SKIPPED [1] tests/test_processing_common.py:1190: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1190: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:685: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:685: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1169: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1169: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1177: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1177: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1181: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1181: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+= 393 passed, 244 skipped, 15 warnings, 6303 subtests passed in 98.81s (0:01:38) =
+
+--- stderr ---
+
+
+######## imagenet_eval
+$ python /root/ref/scripts/gpu_shim.py /root/ref/scripts/imagenet_eval.py  (exit 0)
+[shim] device=NVIDIA A10G
+50 imgs  HF top1 0.8600  timm top1 0.8600  HF==timm 1.0000  (9s)
+100 imgs  HF top1 0.8700  timm top1 0.8700  HF==timm 1.0000  (17s)
+150 imgs  HF top1 0.8800  timm top1 0.8800  HF==timm 1.0000  (23s)
+200 imgs  HF top1 0.8700  timm top1 0.8700  HF==timm 1.0000  (24s)
+250 imgs  HF top1 0.8720  timm top1 0.8720  HF==timm 1.0000  (30s)
+300 imgs  HF top1 0.8700  timm top1 0.8700  HF==timm 1.0000  (36s)
+350 imgs  HF top1 0.8771  timm top1 0.8771  HF==timm 1.0000  (36s)
+400 imgs  HF top1 0.8725  timm top1 0.8725  HF==timm 1.0000  (42s)
+450 imgs  HF top1 0.8667  timm top1 0.8667  HF==timm 1.0000  (46s)
+500 imgs  HF top1 0.8620  timm top1 0.8620  HF==timm 1.0000  (47s)
+550 imgs  HF top1 0.8545  timm top1 0.8545  HF==timm 1.0000  (51s)
+600 imgs  HF top1 0.8600  timm top1 0.8600  HF==timm 1.0000  (56s)
+650 imgs  HF top1 0.8569  timm top1 0.8569  HF==timm 1.0000  (62s)
+700 imgs  HF top1 0.8543  timm top1 0.8543  HF==timm 1.0000  (62s)
+750 imgs  HF top1 0.8520  timm top1 0.8520  HF==timm 1.0000  (68s)
+800 imgs  HF top1 0.8500  timm top1 0.8500  HF==timm 1.0000  (73s)
+850 imgs  HF top1 0.8471  timm top1 0.8471  HF==timm 1.0000  (73s)
+900 imgs  HF top1 0.8467  timm top1 0.8467  HF==timm 1.0000  (79s)
+950 imgs  HF top1 0.8453  timm top1 0.8453  HF==timm 1.0000  (85s)
+1000 imgs  HF top1 0.8440  timm top1 0.8440  HF==timm 1.0000  (86s)
+FINAL 1000 imgs  HF top1 0.8440  timm top1 0.8440  HF==timm pred agreement 1.0000  (published base top-1: 0.854)
+[shim] top-level GPU module calls: 3040; params on cuda check done
+
+--- stderr ---
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Repo card metadata block was not found. Setting CardData to empty.
+
+
+######## pytest [RUN_SLOW=1]
+eling_common.py:4414: Beit3ForVisualReasoningTest doesn't have the attribute `_torch_compile_train_cls`.
+SKIPPED [1] tests/test_modeling_common.py:994: Beit3ForVisualReasoning class has no _keep_in_fp32_modules or _keep_in_fp32_modules_strict attribute defined
+SKIPPED [1] tests/test_modeling_common.py:958: Beit3ForVisualReasoning has no _keep_in_fp32_modules nor _keep_in_fp32_modules_strict attribute defined
+SKIPPED [2] tests/test_modeling_common.py:6544: This model has no `base_model_class` defined in tester.
+SKIPPED [6] tests/test_modeling_common.py:6458: This model has no `base_model_class` defined in tester.
+SKIPPED [2] tests/test_modeling_common.py:6799: This model has no `base_model_class` defined in tester.
+SKIPPED [1] tests/test_modeling_common.py:5169: No conversion found for <class 'transformers.models.beit3.modeling_beit3.Beit3ForVisualReasoning'>
+SKIPPED [1] tests/test_modeling_common.py:4025: Beit3ForVisualReasoning does not support SDPA
+SKIPPED [1] tests/test_modeling_common.py:4586: Beit3ForVisualReasoningTest doesn't have the attribute `_torch_compile_train_cls`.
+SKIPPED [2] tests/test_modeling_common.py:6738: This model has no `base_model_class` defined in tester.
+SKIPPED [1] tests/test_modeling_common.py:5293: No conversion found for <class 'transformers.models.beit3.modeling_beit3.Beit3ForImageTextRetrieval'>
+SKIPPED [3] tests/test_modeling_common.py:4103: Beit3ForImageTextRetrieval does not support grouped_mm
+SKIPPED [1] tests/test_modeling_common.py:4414: Beit3ForImageTextRetrievalTest doesn't have the attribute `_torch_compile_train_cls`.
+SKIPPED [1] tests/test_modeling_common.py:994: Beit3ForImageTextRetrieval class has no _keep_in_fp32_modules or _keep_in_fp32_modules_strict attribute defined
+SKIPPED [1] tests/test_modeling_common.py:958: Beit3ForImageTextRetrieval has no _keep_in_fp32_modules nor _keep_in_fp32_modules_strict attribute defined
+SKIPPED [1] tests/test_modeling_common.py:5169: No conversion found for <class 'transformers.models.beit3.modeling_beit3.Beit3ForImageTextRetrieval'>
+SKIPPED [1] tests/test_modeling_common.py:4025: Beit3ForImageTextRetrieval does not support SDPA
+SKIPPED [1] tests/test_modeling_common.py:4586: Beit3ForImageTextRetrievalTest doesn't have the attribute `_torch_compile_train_cls`.
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:388: The layers run twice per forward (image and text), see `test_gradient_checkpointing_gradients_match`
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:394: The layers run twice per forward (image and text), see `test_gradient_checkpointing_gradients_match`
+SKIPPED [1] tests/models/beit3/test_modeling_beit3.py:400: The layers run twice per forward (image and text), see `test_gradient_checkpointing_gradients_match`
+SKIPPED [1] tests/test_processing_common.py:1745: Processor has no chat template
+SKIPPED [1] .:0: test requires librosa
+SKIPPED [4] tests/test_processing_common.py:1413: Processor has no chat template
+SKIPPED [2] .:0: test requires Torchcodec
+SKIPPED [1] tests/test_processing_common.py:1485: Processor has no chat template
+SKIPPED [2] tests/test_processing_common.py:1501: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1822: Processor has no chat template
+SKIPPED [2] tests/test_processing_common.py:1494: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1507: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1584: test requires Torchcodec
+SKIPPED [1] tests/test_processing_common.py:1435: test requires librosa
+SKIPPED [1] tests/test_processing_common.py:1672: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1711: Processor has no chat template
+SKIPPED [1] tests/test_processing_common.py:1236: Processor doesn't accept chat templates at input
+SKIPPED [1] tests/test_processing_common.py:1275: Processor doesn't accept chat templates at input
+SKIPPED [1] tests/test_processing_common.py:1186: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1870: Processor doesn't support `_get_num_multimodal_tokens` yet
+SKIPPED [1] tests/test_processing_common.py:2013: Processor doesn't support `_get_num_multimodal_tokens` yet
+SKIPPED [1] tests/test_processing_common.py:1937: Processor doesn't support `_get_num_multimodal_tokens` yet
+SKIPPED [1] tests/test_processing_common.py:1173: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1173: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1194: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1194: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:895: <class 'transformers.models.beit3.processing_beit3.Beit3Processor'> has no special multimodal tokens.
+SKIPPED [1] tests/test_processing_common.py:2067: Processor doesn't support `_get_num_multimodal_tokens` yet
+SKIPPED [1] tests/test_processing_common.py:1190: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1190: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:685: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:685: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1169: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1169: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1177: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1177: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1181: video_processor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+SKIPPED [1] tests/test_processing_common.py:1181: feature_extractor attribute not present in <class 'transformers.models.beit3.processing_beit3.Beit3Processor'>
+= 414 passed, 223 skipped, 18 warnings, 6303 subtests passed in 150.62s (0:02:30) =
+
+--- stderr ---
+
+=== pytests done, log saved ===
+=== parity done, log saved ===
+Stopping app - local entrypoint completed.
+[modal-client] 2026-12-01T03:09:34+0530 Timed out waiting for final app logs.
+✓ App completed. View run at
+[private URL removed]
+exit 0
