@@ -1,0 +1,22 @@
+--- a/src/transformers/models/auto/modeling_auto.py
++++ b/src/transformers/models/auto/modeling_auto.py
+@@ -992,7 +992,6 @@
+         ("aimv2_vision_model", "Aimv2VisionModel"),
+         ("beit", "BeitModel"),
+         ("bit", "BitModel"),
+-        ("co_detr", "CoDetrModel"),
+         ("cohere2_vision", "Cohere2VisionModel"),
+         ("conditional_detr", "ConditionalDetrModel"),
+         ("convnext", "ConvNextModel"),
+--- a/src/transformers/models/co_detr/modular_co_detr.py
++++ b/src/transformers/models/co_detr/modular_co_detr.py
+@@ -54,9 +54,6 @@
+     Same pipeline as the original MMDetection test pipeline of Co-DETR: the image is resized keeping its aspect ratio
+     so that it fits in `(shortest_edge=1280, longest_edge=2048)`, normalized with the ImageNet statistics, and padded
+     (bottom/right) to a size divisible by 32. Padded pixels are masked out by the returned `pixel_mask`.
+-
+-    The padded size is always rounded up to a multiple of `size_divisor` (the backbone and the feature pyramid need it),
+-    including an explicitly passed `pad_size`.
+     """
+
+     size = {"shortest_edge": 1280, "longest_edge": 2048}

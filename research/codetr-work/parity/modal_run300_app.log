@@ -1,0 +1,59 @@
+downloading COCO val annotations ...
+RESULT parity {"image_id": 139, "input": [1, 3, 1280, 1952], "backbone_max_abs_diff": 0.0, "backbone_max_abs_ref": 8.751338958740234, "top100_same_set": true, "top100_overlap": 100, "top100_max_score_diff": 0.0011848658323287964, "top1_score_hf": 0.8908374905586243, "top1_score_ref": 0.8909285068511963, "top20_box_max_abs_diff": 5.21540641784668e-07}
+  1/300 images, 2.09s/img
+  11/300 images, 1.86s/img
+  21/300 images, 1.83s/img
+  31/300 images, 1.87s/img
+  41/300 images, 1.87s/img
+  51/300 images, 1.87s/img
+  61/300 images, 1.89s/img
+  71/300 images, 1.89s/img
+  81/300 images, 1.89s/img
+  91/300 images, 1.88s/img
+  101/300 images, 1.87s/img
+  111/300 images, 1.87s/img
+  121/300 images, 1.88s/img
+  131/300 images, 1.88s/img
+  141/300 images, 1.89s/img
+  151/300 images, 1.90s/img
+  161/300 images, 1.90s/img
+  171/300 images, 1.89s/img
+  181/300 images, 1.89s/img
+  191/300 images, 1.90s/img
+  201/300 images, 1.90s/img
+  211/300 images, 1.89s/img
+  221/300 images, 1.89s/img
+  231/300 images, 1.89s/img
+  241/300 images, 1.90s/img
+  251/300 images, 1.90s/img
+  261/300 images, 1.90s/img
+  271/300 images, 1.90s/img
+  281/300 images, 1.90s/img
+  291/300 images, 1.90s/img
+loading annotations into memory...
+Done (t=0.42s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.24s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.95s).
+Accumulating evaluation results...
+DONE (t=0.62s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.682
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.847
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.752
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.574
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.751
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.815
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.471
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.792
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.829
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.708
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.857
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.936
+RESULT summary {"n_images": 300, "n_skipped_oom": 0, "mean_s_per_img": 1.898200310866038, "scale": [1280, 2048], "peak_mem_gb": 18.337250304, "AP": 0.6818078759140721, "AP50": 0.8468823594232361, "AP75": 0.7519553456445731, "APs": 0.5741279191481291, "APm": 0.7506924750218529, "APl": 0.8149563395603501}
+total wall time 919s

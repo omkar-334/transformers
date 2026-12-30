@@ -1,0 +1,135 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at
+[private URL removed]
+Building image [run ID]
+
+Using legacy Image Builder version. We suggest upgrading at [private URL removed]
+
+=> Step 0: FROM base
+
+=> Step 1: ENV PYTHONPATH=/root/src
+
+=> Step 2: ENV PYTHONUNBUFFERED=1
+
+=> Step 3: ENV PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+Saving image...
+Image saved, took 1.45s
+
+Built image [run ID] in 3.61s
+
+
+✓ Created objects.
+├── ✓ Uploaded ./research/codetr-work/parity/modal_app.py
+├── ✓ Uploaded ./research/codetr-work/parity/gpu_eval.py
+├── ✓ Uploaded ./research/codetr-work/parity/reference_codetr.py
+├── ✓ Uploaded ./research/codetr-work/snapshot/src
+└── ✓ Created Function run.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+checkpoint: /root/.cache/huggingface/hub/models--zongzhuofan--co-detr-vit-large-coco/snapshots/d9cd64127b7f4df31a588477105f88dd1e96e7bb/pytorch_model.pth device: cuda torch 2.15.0+cu132
+gpu: NVIDIA A10
+All keys converted and loaded (strict).
+models ready in 20s
+downloading COCO val annotations ...
+  1/60 images, 3.17s/img
+  11/60 images, 1.97s/img
+  21/60 images, 1.89s/img
+  31/60 images, 1.92s/img
+  41/60 images, 1.91s/img
+  51/60 images, 1.91s/img
+loading annotations into memory...
+Done (t=0.45s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.04s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=0.34s).
+Accumulating evaluation results...
+DONE (t=0.22s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.726
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.881
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.779
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.570
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.775
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.870
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.547
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.818
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.843
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.699
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.847
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.959
+RESULT summary {"n_images": 60, "n_skipped_oom": 0, "mean_s_per_img": 1.9142316897710165, "scale": [1280, 2048], "peak_mem_gb": 17.0436608, "AP": 0.726113810700962, "AP50": 0.8812816591110654, "AP75": 0.778962843867236, "APs": 0.5696927019196505, "APm": 0.7753996270942675, "APl": 0.870446348812236}
+total wall time 208s
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ ./research/codetr-work/modal-venv/lib/python3.12/site-package │
+│ s/modal/_serialization.py:117 in deserialize                                 │
+│                                                                              │
+│   116 │   try:                                                               │
+│ ❱ 117 │   │   return Unpickler(client, io.BytesIO(s)).load()                 │
+│   118 │   except AttributeError as exc:                                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ModuleNotFoundError: No module named 'numpy'
+
+The above exception was the direct cause of the following exception:
+
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ ./research/codetr-work/parity/modal_app.py:40 in main         │
+│                                                                              │
+│   39 def main(n: int = 60, parity: int = 3, short: int = 1280, long: int = 2 │
+│ ❱ 40 │   result = run.remote(n, parity, short, long)                         │
+│   41 │   print("FINAL", result["summary"])                                   │
+│                                                                              │
+│ ./research/codetr-work/modal-venv/lib/python3.12/site-package │
+│ s/modal/_object.py:49 in wrapped                                             │
+│                                                                              │
+│    48 │   │   await self.hydrate()                                           │
+│ ❱  49 │   │   return await method(self, *args, **kwargs)                     │
+│    50                                                                        │
+│                                                                              │
+│ ./research/codetr-work/modal-venv/lib/python3.12/site-package │
+│ s/modal/_functions.py:2115 in remote                                         │
+│                                                                              │
+│   2114 │   │                                                                 │
+│ ❱ 2115 │   │   return await self._call_function(args, kwargs)                │
+│   2116                                                                       │
+│                                                                              │
+│ ./research/codetr-work/modal-venv/lib/python3.12/site-package │
+│ s/modal/_functions.py:2050 in _call_function                                 │
+│                                                                              │
+│   2049 │   │                                                                 │
+│ ❱ 2050 │   │   return await invocation.run_function()                        │
+│   2051                                                                       │
+│                                                                              │
+│ ./research/codetr-work/modal-venv/lib/python3.12/site-package │
+│ s/modal/_functions.py:508 in run_function                                    │
+│                                                                              │
+│    507 │   │   │   if await_response.output.result.status in TERMINAL_STATUS │
+│ ❱  508 │   │   │   │   return await _process_result(                         │
+│    509 │   │   │   │   │   await_response.output.result, await_response.outp │
+│                                                                              │
+│ ./research/codetr-work/modal-venv/lib/python3.12/site-package │
+│ s/modal/_utils/function_utils.py:577 in _process_result                      │
+│                                                                              │
+│   576 │   try:                                                               │
+│ ❱ 577 │   │   return deserialize_data_format(data, data_format, client)      │
+│   578 │   except ModuleNotFoundError as deser_exc:                           │
+│                                                                              │
+│ ./research/codetr-work/modal-venv/lib/python3.12/site-package │
+│ s/modal/_serialization.py:397 in deserialize_data_format                     │
+│                                                                              │
+│   396 │   if data_format == api_pb2.DATA_FORMAT_PICKLE:                      │
+│ ❱ 397 │   │   return deserialize(s, client)                                  │
+│   398 │   elif data_format == api_pb2.DATA_FORMAT_ASGI:                      │
+│                                                                              │
+│ ./research/codetr-work/modal-venv/lib/python3.12/site-package │
+│ s/modal/_serialization.py:134 in deserialize                                 │
+│                                                                              │
+│   133 │   except ModuleNotFoundError as exc:                                 │
+│ ❱ 134 │   │   raise DeserializationError(                                    │
+│   135 │   │   │   f"Deserialization failed because the '{exc.name}' module i │
+╰──────────────────────────────────────────────────────────────────────────────╯
+DeserializationError: Deserialization failed because the 'numpy' module is not
+available in the local environment.

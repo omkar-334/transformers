@@ -1,0 +1,95 @@
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 1.2 GB/s eta 0:00:00
+Downloading [private URL removed] (821 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 821.0/821.0 kB 1.2 GB/s eta 0:00:00
+Downloading [private URL removed] (73 kB)
+Downloading [private URL removed] (257 kB)
+Downloading [private URL removed] (69 kB)
+Downloading [private URL removed] (135 kB)
+Downloading [private URL removed] (80 kB)
+Downloading [private URL removed] (134 kB)
+Downloading [private URL removed] (127 kB)
+Downloading [private URL removed] (63 kB)
+Downloading [private URL removed] (221 kB)
+Downloading [private URL removed] (37 kB)
+Downloading [private URL removed] (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 1.1 GB/s eta 0:00:00
+Downloading [private URL removed] (876 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 1.4 GB/s eta 0:00:00
+Downloading [private URL removed] (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 1.1 GB/s eta 0:00:00
+Downloading [private URL removed] (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 1.1 GB/s eta 0:00:00
+Downloading [private URL removed] (19 kB)
+Downloading [private URL removed] (45 kB)
+Downloading [private URL removed] (134 kB)
+Downloading [private URL removed] (22 kB)
+Downloading [private URL removed] (4.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 985.1 MB/s eta 0:00:00
+Installing collected packages: nvidia-cusparselt-cu13, mpmath, cuda-toolkit, urllib3, typing-extensions, truststore, triton, tqdm, sympy, setuptools, safetensors, regex, pyyaml, pillow, packaging, nvidia-nvtx, nvidia-nvjitlink, nvidia-nccl-cu13, nvidia-cufile, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, numpy, networkx, MarkupSafe, idna, hf-xet, h11, fsspec, filelock, cuda-pathfinder, click, charset_normalizer, certifi, requests, pycocotools, nvidia-nvshmem-cu13, nvidia-cusparse, nvidia-cufft, nvidia-cublas, jinja2, httpcore2, cuda-bindings, anyio, nvidia-cusolver, nvidia-cudnn-cu13, httpx2, huggingface-hub, torch, tokenizers, torchvision
+
+Successfully installed MarkupSafe-3.0.4 anyio-4.16.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 cuda-bindings-13.5.0 cuda-pathfinder-1.9.1 cuda-toolkit-13.2.2 filelock-4.3.2 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.0 httpcore2-2.17.0 httpx2-2.17.0 huggingface-hub-2.5.0 idna-3.20 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 numpy-2.3.5 nvidia-cublas-13.4.1.3 nvidia-cuda-cccl-13.3.5.0.6 nvidia-cuda-cupti-13.2.86 nvidia-cuda-nvrtc-13.2.86 nvidia-cuda-runtime-13.2.86 nvidia-cudnn-cu13-9.26.0.51 nvidia-cufft-12.2.0.57 nvidia-cufile-1.17.1.22 nvidia-cusolver-12.2.0.11 nvidia-cusparse-12.7.10.12 nvidia-cusparselt-cu13-0.8.1 nvidia-nccl-cu13-2.30.7 nvidia-nvjitlink-13.5.37 nvidia-nvshmem-cu13-3.7.2 nvidia-nvtx-13.2.86 packaging-26.4 pillow-13.0.0 pycocotools-2.0.11 pyyaml-6.0.4 regex-2026.11.30 requests-2.34.2 safetensors-0.8.0 setuptools-84.2.1 sympy-1.14.0 tokenizers-0.23.3 torch-2.15.0 torchvision-0.29.2 tqdm-4.70.1 triton-3.9.0 truststore-0.10.5 typing-extensions-4.16.0 urllib3-2.8.0
+
+[notice] A new release of pip is available: 25.1.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 3.94s
+
+Built image [run ID] in 100.95s
+
+
+Building image [run ID]
+
+=> Step 0: FROM base
+
+=> Step 1: ENV PYTHONPATH=/root/src
+
+=> Step 2: ENV PYTHONUNBUFFERED=1
+
+=> Step 3: ENV PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+Saving image...
+Image saved, took 1.24s
+
+Built image [run ID] in 2.41s
+
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+checkpoint: /root/.cache/huggingface/hub/models--zongzhuofan--co-detr-vit-large-coco/snapshots/d9cd64127b7f4df31a588477105f88dd1e96e7bb/pytorch_model.pth device: cuda torch 2.15.0+cu132
+gpu: NVIDIA A10
+All keys converted and loaded (strict).
+models ready in 20s
+downloading COCO val annotations ...
+RESULT parity {"image_id": 139, "input": [1, 3, 1280, 1952], "backbone_max_abs_diff": 0.0, "backbone_max_abs_ref": 8.751338958740234, "top100_same_set": true, "top100_overlap": 100, "top100_max_score_diff": 0.0011848658323287964, "top1_score_hf": 0.8908374905586243, "top1_score_ref": 0.8909285068511963, "top20_box_max_abs_diff": 5.21540641784668e-07}
+  1/500 images, 2.10s/img
+  11/500 images, 1.86s/img
+  21/500 images, 1.83s/img
+  31/500 images, 1.88s/img
+  41/500 images, 1.87s/img
+  51/500 images, 1.87s/img
+  61/500 images, 1.89s/img
+  71/500 images, 1.89s/img
+  81/500 images, 1.89s/img
+  91/500 images, 1.89s/img
+  101/500 images, 1.87s/img
+  111/500 images, 1.87s/img
+  121/500 images, 1.88s/img
+  131/500 images, 1.88s/img
+  141/500 images, 1.89s/img
+  151/500 images, 1.90s/img
+  161/500 images, 1.90s/img
+  171/500 images, 1.90s/img
+  181/500 images, 1.90s/img
+  191/500 images, 1.90s/img
+  201/500 images, 1.90s/img
+  211/500 images, 1.90s/img
+  221/500 images, 1.90s/img
+  231/500 images, 1.90s/img
+  241/500 images, 1.90s/img
+  251/500 images, 1.90s/img
+  261/500 images, 1.90s/img
+  271/500 images, 1.90s/img
+  281/500 images, 1.90s/img
+  291/500 images, 1.90s/img
+  301/500 images, 1.90s/img
+  311/500 images, 1.90s/img
+[modal-client] 2026-12-01T03:32:06+0000 Received a cancellation signal while processing input ('in-01M8QSMD7250KV6390HD6QXW8X:1796094964963-0',)
+[modal-client] 2026-12-01T03:32:06+0000 Successfully canceled input ('in-01M8QSMD7250KV6390HD6QXW8X:1796094964963-0',)
